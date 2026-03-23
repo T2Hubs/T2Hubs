@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>T2HUBS – Launch Your Tech Career</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── Hero specific styles ── */
+    .hero{
+      min-height:100vh;padding:130px 6% 80px;
+      display:flex;align-items:center;
+      position:relative;overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute;inset:0;z-index:0;
+      background:
+        radial-gradient(ellipse 80% 60% at 65% 40%, rgba(108,63,245,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 10% 90%, rgba(168,85,247,.12) 0%, transparent 60%);
+    }
+    .hero-grid{
+      position:absolute;inset:0;z-index:0;
+      background-image:
+        linear-gradient(rgba(108,63,245,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108,63,245,.07) 1px, transparent 1px);
+      background-size:60px 60px;
+    }
+    .hero-content{position:relative;z-index:1;max-width:720px;}
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(108,63,245,.15);
+      border:1px solid rgba(108,63,245,.4);
+      padding:8px 18px;border-radius:50px;
+      font-size:.85rem;color:#a78bfa;margin-bottom:28px;
+      animation:fadeInDown .7s ease both;
+    }
+    .badge-dot{
+      width:8px;height:8px;background:#a78bfa;
+      border-radius:50%;animation:pulse 2s infinite;
+    }
+    .hero h1{
+      font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;
+      line-height:1.12;color:var(--white);margin-bottom:22px;
+      animation:fadeInUp .7s .1s ease both;
+    }
+    .hero h1 span{
+      background:var(--gradient);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .hero p{
+      font-size:1.1rem;color:var(--muted);line-height:1.75;
+      max-width:540px;margin-bottom:36px;
+      animation:fadeInUp .7s .2s ease both;
+    }
+    .hero-btns{
+      display:flex;gap:16px;flex-wrap:wrap;
+      animation:fadeInUp .7s .3s ease both;
+    }
+
+    /* Stats */
+    .stats-row{
+      display:flex;gap:42px;flex-wrap:wrap;margin-top:62px;
+      animation:fadeInUp .7s .45s ease both;
+    }
+    .stat-item{text-align:left;}
+    .stat-num{font-family:'Syne',sans-serif;font-size:2.3rem;font-weight:800;color:var(--white);}
+    .stat-num sup{color:var(--primary);font-size:1.4rem;}
+    .stat-label{color:var(--muted);font-size:.88rem;margin-top:2px;}
+  </style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="notif" id="notif"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <img src="logo/t2hubslogo.png.jpeg" alt="logo">
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"   class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="programs.html">Programs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get in Touch</a>
+  <button class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html"    onclick="closeMenu()">Home</a>
+  <a href="about.html"    onclick="closeMenu()">About</a>
+  <a href="programs.html" onclick="closeMenu()">Programs</a>
+  <a href="contact.html"  onclick="closeMenu()">Contact</a>
+  <a href="contact.html"  class="nav-cta" onclick="closeMenu()">Get in Touch</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      #1 Tech Career Platform for CSE Students
+    </div>
+    <h1>Launch Your <span>Tech Career</span><br>with Confidence</h1>
+    <p>We provide real-world industry experience and foundational skills that matter — designed for Diploma &amp; B.Tech CSE students who want clarity and direction.</p>
+    <div class="hero-btns">
+      <a href="programs.html" class="btn-primary">Explore Programs →</a>
+      <a href="about.html"    class="btn-outline">Learn About Us</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">50<sup>+</sup></div>
+        <div class="stat-label">Students Placed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">12<sup>+</sup></div>
+        <div class="stat-label">Expert Mentors</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8<sup>+</sup></div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">96<sup>%</sup></div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHY T2HUBS ══════════ -->
+<section>
+  <div class="section-header centered">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">Everything You Need to <span>Succeed</span></h2>
+    <p class="section-sub">Our programs are crafted to bridge the gap between classroom theory and real industry practice.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🎓</div>
+      <h3>Expert-Led Training</h3>
+      <p>Learn directly from experienced industry professionals with a well-designed CSE-domain curriculum.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Career-Focused Programs</h3>
+      <p>Curriculum designed to make you job-ready and confident in navigating your tech career path.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏆</div>
+      <h3>Certified Learning</h3>
+      <p>Get performance-based certificates that are recognized upon successful program completion.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤝</div>
+      <h3>Community Support</h3>
+      <p>Join a vibrant community of learners and get peer + mentor support throughout your journey.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💡</div>
+      <h3>Practical Projects</h3>
+      <p>Work on hands-on real-world projects that build your portfolio and demonstrate your skills.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📈</div>
+      <h3>Industry Relevance</h3>
+      <p>Stay aligned with what companies actually expect — Python, Java, Web Dev, Data Analytics and more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROGRAMS PREVIEW ══════════ -->
+<section style="padding-top:0;">
+  <div class="section-header centered">
+    <div class="section-tag">Our Programs</div>
+    <h2 class="section-title">Choose the Right Program <span>For You</span></h2>
+    <p class="section-sub">Structured guidance and foundational programs designed for early-stage CSE students.</p>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card">
+      <div class="program-header">
+        <div class="program-icon">📚</div>
+        <div><h3>Career Guidance Seminar</h3><p>2-hour interactive session</p></div>
+      </div>
+      <div class="program-body">
+        <ul>
+          <li>IT career awareness &amp; roadmap</li>
+          <li>Mindset &amp; goal-setting sessions</li>
+          <li>Industry expert interaction</li>
+          <li>For all CSE students</li>
+        </ul>
+      </div>
+      <div class="program-footer">
+        <span class="program-tag">Online</span>
+        <span class="program-tag">Offline</span>
+      </div>
+    </div>
+    <div class="program-card">
+      <div class="program-header">
+        <div class="program-icon">💻</div>
+        <div><h3>Foundational Training</h3><p>8–12 week deep-dive</p></div>
+      </div>
+      <div class="program-body">
+        <ul>
+          <li>Python, Java &amp; Web Dev basics</li>
+          <li>Data Analytics fundamentals</li>
+          <li>Strong logic &amp; problem-solving</li>
+          <li>Weekly mentorship &amp; doubt sessions</li>
+        </ul>
+      </div>
+      <div class="program-footer">
+        <span class="program-tag">Beginner-Friendly</span>
+        <span class="program-tag">Certificate</span>
+      </div>
+    </div>
+    <div class="program-card">
+      <div class="program-header">
+        <div class="program-icon">🗂️</div>
+        <div><h3>Virtual Internship</h3><p>Project-based, 4–8 weeks</p></div>
+      </div>
+      <div class="program-body">
+        <ul>
+          <li>Task-driven real projects</li>
+          <li>Weekly evaluations</li>
+          <li>Certificate only after completion</li>
+          <li>Performance-based referrals</li>
+        </ul>
+      </div>
+      <div class="program-footer">
+        <span class="program-tag">Remote</span>
+        <span class="program-tag">Industry-Level</span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:44px;">
+    <a href="programs.html" class="btn-primary">View All Programs →</a>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section>
+  <div class="section-header centered">
+    <div class="section-tag">Student Reviews</div>
+    <h2 class="section-title">What Our <span>Students Say</span></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"T2HUBS helped me understand what I actually want to do in my career. The guidance was practical and eye-opening."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div><div class="reviewer-name">Arya Sharma</div><div class="reviewer-info">Diploma CSE, 2nd Year</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"The internship program gave me real confidence. My portfolio got noticed and I got recommended for an opportunity!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">R</div>
+        <div><div class="reviewer-name">Rahul Kumar</div><div class="reviewer-info">Diploma CSE, 3rd Year</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"The foundational training improved my problem-solving skills immensely. Best decision I made this year!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">S</div>
+        <div><div class="reviewer-name">Sneha Kumari</div><div class="reviewer-info">Diploma CSE, 1st Year</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<div class="cta-banner">
+  <h2>Ready to Start Your Journey?</h2>
+  <p>Join 50+ students who have already kickstarted their careers with T2HUBS programs.</p>
+  <a href="programs.html" class="btn-white">Explore Programs</a>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-icon">
+        <img src="logo/t2hubslogo.png.jpeg" alt="logo">
+      </div></a>
+      <p>Bridging the gap between classroom learning and real-world tech careers for CSE students across India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="programs.html">Career Guidance</a></li>
+        <li><a href="programs.html">Foundational Training</a></li>
+        <li><a href="programs.html">Virtual Internship</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:info@t2hubs.com">t2hubs827@gmail.com</a></li>
+        <li><a href="tel:+919876543210">+91 70912 90638</a></li>
+        <li><a href="contact.html">Muzaffarpur, Bihar, India</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 T2HUBS. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Programs – T2HUBS</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* Eligibility box */
+    .eligibility-box{
+      max-width:700px;margin:0 auto;
+      background:var(--card-bg);border:1px solid rgba(108,63,245,.2);
+      border-radius:var(--r-lg);padding:44px 40px;
+    }
+    .eligibility-box>p{
+      color:var(--muted);line-height:1.8;font-size:1.02rem;
+      text-align:center;margin-bottom:28px;
+    }
+    .eligibility-box>p strong{color:var(--white);}
+    .eli-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .eli-card{
+      background:rgba(108,63,245,.08);border-radius:var(--r-md);
+      padding:22px;text-align:center;border:1px solid rgba(108,63,245,.2);
+    }
+    .eli-card .icon{font-size:1.8rem;margin-bottom:8px;}
+    .eli-card strong{display:block;color:var(--white);font-weight:600;margin-bottom:4px;}
+    .eli-card span{color:var(--muted);font-size:.88rem;}
+    .note-box{
+      background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.3);
+      border-radius:var(--r-sm);padding:18px 22px;margin-top:24px;
+    }
+    .note-box p:first-child{color:var(--accent);font-size:.9rem;font-weight:600;margin-bottom:6px;}
+    .note-box p:last-child{color:var(--muted);font-size:.88rem;line-height:1.65;}
+
+    @media(max-width:480px){
+      .eligibility-box{padding:28px 20px;}
+      .eli-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="notif" id="notif"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <img src="logo/t2hubslogo.png.jpeg" alt="logo">
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="programs.html" class="active">Programs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get in Touch</a>
+  <button class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html"    onclick="closeMenu()">Home</a>
+  <a href="about.html"    onclick="closeMenu()">About</a>
+  <a href="programs.html" onclick="closeMenu()">Programs</a>
+  <a href="contact.html"  onclick="closeMenu()">Contact</a>
+  <a href="contact.html"  class="nav-cta" onclick="closeMenu()">Get in Touch</a>
+</div>
+
+<!-- ══════════ PROGRAMS LIST ══════════ -->
+<section class="pt-hero">
+  <div class="section-header centered">
+    <div class="section-tag">Our Programs</div>
+    <h2 class="section-title">Structured Programs for <span>CSE Students</span></h2>
+    <p class="section-sub">Designed for Diploma and B.Tech CSE students in 1st, 2nd, and 3rd year who want clarity before choosing their specialization.</p>
+  </div>
+
+  <div class="programs-grid">
+
+    <!-- Career Guidance -->
+    <div class="program-card">
+      <div class="program-header">
+        <div class="program-icon">📚</div>
+        <div><h3>Career Guidance Seminar</h3><p>Duration: 2 Hours</p></div>
+      </div>
+      <div class="program-body">
+        <ul>
+          <li>IT career awareness &amp; roadmap building</li>
+          <li>Mindset &amp; goal-setting sessions</li>
+          <li>Live interaction with industry experts</li>
+          <li>Q&amp;A and personalized guidance</li>
+          <li>Understanding specializations (AI, Web, Data etc.)</li>
+        </ul>
+      </div>
+      <div class="program-footer">
+        <span class="program-tag">Online</span>
+        <span class="program-tag">Offline</span>
+        <span class="program-tag">All CSE Students</span>
+      </div>
+    </div>
+
+    <!-- Foundational Training -->
+    <div class="program-card">
+      <div class="program-header">
+        <div class="program-icon">💻</div>
+        <div><h3>Foundational Training Program</h3><p>Duration: 8–12 Weeks</p></div>
+      </div>
+      <div class="program-body">
+        <ul>
+          <li>Python, Java &amp; Web Development basics</li>
+          <li>Data Analytics fundamentals</li>
+          <li>Strong logic &amp; problem-solving focus</li>
+          <li>Weekly mentorship &amp; doubt sessions</li>
+          <li>Industry-recognized certificate on completion</li>
+          <li>Performance-based assessments</li>
+        </ul>
+      </div>
+      <div class="program-footer">
+        <span class="program-tag">Beginner</span>
+        <span class="program-tag">Certificate</span>
+        <span class="program-tag">Mentorship</span>
+      </div>
+    </div>
+
+    <!-- Virtual Internship -->
+    <div class="program-card">
+      <div class="program-header">
+        <div class="program-icon">🗂️</div>
+        <div><h3>Project-Based Virtual Internship</h3><p>Duration: 4–8 Weeks</p></div>
+      </div>
+      <div class="program-body">
+        <ul>
+          <li>Real task-driven project work</li>
+          <li>Weekly evaluations &amp; feedback</li>
+          <li>Certificate issued only after completion</li>
+          <li>Performance-based referral opportunities</li>
+          <li>Portfolio building support</li>
+          <li>Professional experience on resume</li>
+        </ul>
+      </div>
+      <div class="program-footer">
+        <span class="program-tag">Remote</span>
+        <span class="program-tag">Industry Level</span>
+        <span class="program-tag">Referrals</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ ELIGIBILITY ══════════ -->
+<section style="padding-top:0;">
+  <div class="section-header centered">
+    <div class="section-tag">Eligibility</div>
+    <h2 class="section-title">Who Can <span>Apply?</span></h2>
+  </div>
+  <div class="eligibility-box">
+    <p>
+      Programs are designed for <strong>Diploma CSE</strong> and <strong>B.Tech CSE</strong> students —
+      especially those in <strong style="color:#a78bfa;">1st, 2nd, and 3rd year</strong>
+      who want clarity before choosing an advanced specialization.
+    </p>
+    <div class="eli-grid">
+      <div class="eli-card">
+        <div class="icon">🎓</div>
+        <strong>Diploma CSE</strong>
+        <span>All years welcome</span>
+      </div>
+      <div class="eli-card">
+        <div class="icon">🏫</div>
+        <strong>B.Tech CSE</strong>
+        <span>1st, 2nd &amp; 3rd Year</span>
+      </div>
+    </div>
+    <div class="note-box">
+      <p>⚠️ Important Note</p>
+      <p>T2HUBS does <strong style="color:var(--white);">not</strong> provide job guarantees or placement promises. High-performing students may be recommended for opportunities based on performance and availability.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section style="padding-top:0;">
+  <div class="section-header centered">
+    <div class="section-tag">FAQ</div>
+    <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Who can enroll in T2HUBS programs? <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Our programs are designed for Diploma CSE and B.Tech CSE students, especially those in 1st, 2nd, and 3rd year who want clarity about their career path.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Do you provide placement assistance? <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">T2HUBS does not guarantee placements. However, high-performing students may be recommended for opportunities based on their performance and availability of openings.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        What is the duration of the programs? <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Career Guidance Seminar is 2 hours. Foundational Training runs 8–12 weeks. Virtual Internship runs 4–8 weeks depending on the project scope.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Are the programs online or offline? <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">We offer both online and offline modes. Virtual programs can be attended from anywhere, while seminars may have in-person options depending on your location.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Will I get a certificate? <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Yes! Certificates are issued upon successful completion. For the internship, the certificate is performance-gated — you receive it only after meeting the required evaluation criteria.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Is prior coding knowledge required? <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">No prior coding knowledge is needed for the Foundational Training Program. It is designed to be completely beginner-friendly with a focus on logic and problem-solving from scratch.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<div class="cta-banner">
+  <h2>Ready to Enroll?</h2>
+  <p>Take the first step toward a confident tech career. Reach out to us today.</p>
+  <a href="contact.html" class="btn-white">Apply Now</a>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-icon">
+        <img src="logo/t2hubslogo.png.jpeg" alt="logo">
+      </div></a>
+      <p>Bridging the gap between classroom learning and real-world tech careers for CSE students across India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="programs.html">Career Guidance</a></li>
+        <li><a href="programs.html">Foundational Training</a></li>
+        <li><a href="programs.html">Virtual Internship</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:t2hubs827@gmail.com">t2hubs827@gmail.com</a></li>
+        <li><a href="tel:+917091290638">+91 70912 90638</a></li>
+        <li><a href="contact.html">Muzaffarpur, Bihar, India</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 T2HUBS. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

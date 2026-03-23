@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – T2HUBS</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .contact-grid{
+      display:grid;grid-template-columns:1fr 1.5fr;
+      gap:60px;align-items:start;
+    }
+    .contact-info{display:flex;flex-direction:column;gap:22px;}
+    .hours-box{
+      background:var(--card-bg);
+      border:1px solid rgba(108,63,245,.15);
+      border-radius:var(--r-md);padding:26px;
+    }
+    .hours-box h4{color:var(--white);font-size:.95rem;margin-bottom:14px;}
+    .hours-box p{color:var(--muted);font-size:.9rem;line-height:1.9;}
+    .map-box{
+      margin-top:22px;
+      background:var(--card-bg);border:1px solid rgba(108,63,245,.15);
+      border-radius:var(--r-md);overflow:hidden;
+    }
+    .map-placeholder{
+      height:160px;
+      background:linear-gradient(135deg,rgba(108,63,245,.15),rgba(168,85,247,.1));
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:8px;
+    }
+    .map-placeholder span{font-size:2rem;}
+    .map-placeholder p{color:var(--muted);font-size:.88rem;}
+
+    .btn-submit:disabled{opacity:.65;cursor:not-allowed;transform:none !important;}
+    .btn-submit .spinner{
+      display:inline-block;width:15px;height:15px;
+      border:2px solid rgba(255,255,255,.35);
+      border-top-color:#fff;border-radius:50%;
+      animation:spin .7s linear infinite;
+      vertical-align:middle;margin-right:8px;
+    }
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    .form-error{
+      display:none;color:#ff6b6b;font-size:.88rem;
+      margin-top:12px;text-align:center;
+      padding:10px 16px;background:rgba(255,107,107,.08);
+      border:1px solid rgba(255,107,107,.2);border-radius:10px;
+    }
+
+    .success-screen{
+      display:none;flex-direction:column;align-items:center;
+      justify-content:center;text-align:center;
+      padding:60px 40px;
+      background:var(--card-bg);
+      border:1px solid rgba(108,63,245,.2);
+      border-radius:var(--r-lg);
+      min-height:400px;
+    }
+    .success-screen.show{display:flex;}
+    .success-icon{
+      width:80px;height:80px;border-radius:50%;
+      background:linear-gradient(135deg,#1DB954,#00C853);
+      display:flex;align-items:center;justify-content:center;
+      font-size:2.2rem;margin-bottom:24px;
+      box-shadow:0 8px 32px rgba(29,185,84,.35);
+    }
+    .success-screen h3{
+      color:var(--white);font-family:'Syne',sans-serif;
+      font-size:1.4rem;margin-bottom:12px;
+    }
+    .success-screen p{
+      color:var(--muted);font-size:.95rem;
+      line-height:1.75;max-width:360px;
+    }
+    .success-screen .btn-back{
+      margin-top:28px;
+      background:var(--gradient);color:#fff;
+      padding:12px 30px;border-radius:50px;border:none;
+      font-size:.92rem;font-weight:600;cursor:pointer;
+      font-family:'DM Sans',sans-serif;
+      transition:opacity .3s,transform .2s;
+    }
+    .success-screen .btn-back:hover{opacity:.88;transform:translateY(-1px);}
+
+    @media(max-width:768px){
+      .contact-grid{grid-template-columns:1fr;gap:36px;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="notif" id="notif"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <img src="logo/t2hubslogo.png.jpeg" alt="logo">
+    </div>HUBS
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="programs.html">Programs</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get in Touch</a>
+  <button class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html"    onclick="closeMenu()">Home</a>
+  <a href="about.html"    onclick="closeMenu()">About</a>
+  <a href="programs.html" onclick="closeMenu()">Programs</a>
+  <a href="contact.html"  onclick="closeMenu()">Contact</a>
+  <a href="contact.html"  class="nav-cta" onclick="closeMenu()">Get in Touch</a>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="pt-hero">
+  <div class="section-header centered">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">We'd Love to <span>Hear From You</span></h2>
+    <p class="section-sub">Send us a message and our team will respond within 24 hours.</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <!-- LEFT: Contact Info -->
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <h4>Email Us</h4>
+          <p><a href="t2hubs827@gmail.com" style="color:#a78bfa;">t2hubs827@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Call Us</h4>
+          <p><a href="tel:+917091290638" style="color:#a78bfa;">+91 70912 90638</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Visit Us</h4>
+          <p>T2HUBS Office<br>Muzaffarpur, Bihar, India</p>
+        </div>
+      </div>
+      <div class="hours-box">
+        <h4>🕐 Business Hours</h4>
+        <p>
+          Monday – Friday &nbsp;&nbsp; 9:00 AM – 6:00 PM<br>
+          Saturday &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10:00 AM – 4:00 PM<br>
+          Sunday &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Closed
+        </p>
+      </div>
+      <div class="map-box">
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <p>Muzaffarpur, Bihar, India</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form + Success -->
+    <div id="formWrapper">
+
+      <!-- CONTACT FORM -->
+      <div class="contact-form" id="contactFormBox">
+        <h3>Send us a Message 📨</h3>
+
+        <!-- =====================================================
+          GOOGLE APPS SCRIPT — SIRF YE EK KAAM KARO:
+
+          1. Apps Script deploy karo (Web App)
+          2. Jo URL mile, wo neeche SCRIPT_URL mein paste karo
+          3. Save karo — bas ho gaya!
+
+          SCRIPT_URL ka example:
+          https://script.google.com/macros/s/AKfycbxXXX.../exec
+        ====================================================== -->
+
+        <form id="t2hForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Full Name *</label>
+              <input type="text" id="fname" placeholder="Enter your full name" required/>
+            </div>
+            <div class="form-group">
+              <label for="femail">Email Address *</label>
+              <input type="email" id="femail" placeholder="your.email@example.com" required/>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fphone">Phone Number</label>
+              <input type="tel" id="fphone" placeholder="+91 12345 67890"/>
+            </div>
+            <div class="form-group">
+              <label for="fcollege">College Name</label>
+              <input type="text" id="fcollege" placeholder="Your college name"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fprogram">Interested Program *</label>
+            <select id="fprogram" required>
+              <option value="">Select a program</option>
+              <option>Career Guidance Seminar</option>
+              <option>Foundational Training Program</option>
+              <option>Project-Based Virtual Internship</option>
+              <option>Just want more information</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fyear">Year of Study</label>
+              <select id="fyear">
+                <option value="">Select year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fcourse">Course</label>
+              <select id="fcourse">
+                <option value="">Select course</option>
+                <option>B.Tech CSE</option>
+                <option>Diploma CSE</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fmsg">Your Message *</label>
+            <textarea id="fmsg" placeholder="Tell us more about your inquiry..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            Send Message 🚀
+          </button>
+
+          <div class="form-error" id="formError"></div>
+        </form>
+      </div>
+
+      <!-- SUCCESS SCREEN -->
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon">✅</div>
+        <h3>Message Sent!</h3>
+        <p>
+          Thank you for reaching out to <strong style="color:#a78bfa;">T2HUBS</strong>.<br>
+          Our team will reply within <strong style="color:#a78bfa;">24 hours</strong>.<br><br>
+          A confirmation has been sent to your email.
+        </p>
+        <button class="btn-back" onclick="resetContactForm()">
+          ← Send Another Message
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner" style="margin-top:20px;">
+  <h2>Still Have Questions?</h2>
+  <p>Browse our programs page or reach out — we're always happy to help.</p>
+  <a href="programs.html" class="btn-white">View Programs</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-icon">
+        <img src="logo/t2hubslogo.png.jpeg" alt="logo">
+      </div></a>
+      <p>Bridging the gap between classroom learning and real-world tech careers for CSE students across India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="programs.html">Career Guidance</a></li>
+        <li><a href="programs.html">Foundational Training</a></li>
+        <li><a href="programs.html">Virtual Internship</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="t2hubs827@gmail.com">t2hubs827@gmail.com</a></li>
+        <li><a href="tel:+917091290638">+91 70912 90638</a></li>
+        <li><a href="contact.html">Bangalore, India</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 T2HUBS. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+
+  // ╔══════════════════════════════════════════════════╗
+  // ║  YAHAN APNA GOOGLE APPS SCRIPT URL PASTE KARO   ║
+  // ║                                                  ║
+  // ║  Deploy karne ke baad jo URL mile:               ║
+  // ║  https://script.google.com/macros/s/XXXX.../exec ║
+  // ╚══════════════════════════════════════════════════╝
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5HQaO7KVUlS-tiY3QF20u9UNJJib_akY17seFLQH9QFrBadnn6rHMehU6bUUaAyk/exec';
+
+  // ── Elements ──
+  const form       = document.getElementById('t2hForm');
+  const submitBtn  = document.getElementById('submitBtn');
+  const formError  = document.getElementById('formError');
+  const formBox    = document.getElementById('contactFormBox');
+  const successBox = document.getElementById('successScreen');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    // ── Validation ──
+    const name    = document.getElementById('fname').value.trim();
+    const email   = document.getElementById('femail').value.trim();
+    const phone   = document.getElementById('fphone').value.trim();
+    const college = document.getElementById('fcollege').value.trim();
+    const program = document.getElementById('fprogram').value;
+    const year    = document.getElementById('fyear').value;
+    const course  = document.getElementById('fcourse').value;
+    const message = document.getElementById('fmsg').value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    formError.style.display = 'none';
+
+    if (!name)    { showErr('Please enter your full name.');              return; }
+    if (!emailOk) { showErr('Please enter a valid email address.');       return; }
+    if (!program) { showErr('Please select a program.');                  return; }
+    if (!message) { showErr('Please write your message before sending.'); return; }
+
+    // ── Loading state ──
+    submitBtn.disabled  = true;
+    submitBtn.innerHTML = '<span class="spinner"></span>Sending...';
+
+    // ── Prepare data ──
+    const payload = JSON.stringify({
+      'Full Name':          name,
+      'Email':              email,
+      'Phone Number':       phone   || 'N/A',
+      'College Name':       college || 'N/A',
+      'Interested Program': program,
+      'Year of Study':      year    || 'N/A',
+      'Course':             course  || 'N/A',
+      'Message':            message
+    });
+
+    try {
+      // Google Apps Script no-cors fetch
+      const response = await fetch(SCRIPT_URL, {
+        method:  'POST',
+        mode:    'no-cors',   // Google Script ke liye zaroori
+        headers: { 'Content-Type': 'text/plain' },
+        body:    payload
+      });
+
+      // no-cors mein response check nahi hota
+      // Agar fetch complete hua — success maano
+      formBox.style.display = 'none';
+      successBox.classList.add('show');
+
+    } catch (err) {
+      showErr('Network error. Please check your connection and try again.');
+      resetBtn();
+    }
+  });
+
+  function showErr(msg) {
+    formError.innerHTML     = '⚠️ ' + msg;
+    formError.style.display = 'block';
+  }
+
+  function resetBtn() {
+    submitBtn.disabled  = false;
+    submitBtn.innerHTML = 'Send Message 🚀';
+  }
+
+  function resetContactForm() {
+    form.reset();
+    formError.style.display = 'none';
+    resetBtn();
+    formBox.style.display   = '';
+    successBox.classList.remove('show');
+  }
+
+</script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About – T2HUBS</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* About-page specific */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+    .about-visual{
+      background:var(--card-bg);border:1px solid rgba(108,63,245,.2);
+      border-radius:28px;padding:40px;position:sticky;top:90px;
+    }
+    .about-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+    .about-stat{
+      background:rgba(108,63,245,.1);border-radius:var(--r-md);padding:24px;
+      border:1px solid rgba(108,63,245,.2);text-align:center;
+    }
+    .about-stat .num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--white);}
+    .about-stat .num sup{color:#a78bfa;font-size:1.1rem;}
+    .about-stat .lbl{color:var(--muted);font-size:.85rem;margin-top:4px;}
+    .about-text{display:flex;flex-direction:column;gap:28px;}
+    .about-text p{color:var(--muted);line-height:1.8;}
+    .values-list{display:flex;flex-direction:column;gap:14px;}
+    .value-item{display:flex;align-items:center;gap:12px;}
+    .value-dot{width:10px;height:10px;background:var(--primary);border-radius:50%;flex-shrink:0;}
+    .value-item span{color:var(--text);font-weight:500;}
+
+    /* Timeline */
+    .timeline{max-width:640px;margin:0 auto;}
+    .tl-item{
+      display:flex;gap:0;align-items:flex-start;
+      padding-bottom:36px;
+      border-left:2px solid rgba(108,63,245,.25);
+      margin-left:20px;padding-left:36px;position:relative;
+    }
+    .tl-item:last-child{border-left:2px solid transparent;padding-bottom:0;}
+    .tl-dot{
+      position:absolute;left:-12px;top:2px;
+      width:22px;height:22px;background:var(--primary);
+      border-radius:50%;border:3px solid var(--dark);flex-shrink:0;
+    }
+    .tl-dot.accent{background:var(--accent);}
+    .tl-date{color:#a78bfa;font-weight:700;font-size:.83rem;margin-bottom:6px;}
+    .tl-date.orange{color:var(--accent);}
+    .tl-title{color:var(--white);font-weight:700;font-size:1rem;margin-bottom:6px;}
+    .tl-desc{color:var(--muted);font-size:.9rem;line-height:1.65;}
+
+    @media(max-width:768px){
+      .about-grid{grid-template-columns:1fr;gap:40px;}
+      .about-visual{position:static;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="notif" id="notif"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <img src="logo/t2hubslogo.png.jpeg" alt="logo"></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="programs.html">Programs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get in Touch</a>
+  <button class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html"    onclick="closeMenu()">Home</a>
+  <a href="about.html"    onclick="closeMenu()">About</a>
+  <a href="programs.html" onclick="closeMenu()">Programs</a>
+  <a href="contact.html"  onclick="closeMenu()">Contact</a>
+  <a href="contact.html"  class="nav-cta" onclick="closeMenu()">Get in Touch</a>
+</div>
+
+<!-- ══════════ ABOUT INTRO ══════════ -->
+<section class="pt-hero">
+  <div class="section-header centered">
+    <div class="section-tag">About T2HUBS</div>
+    <h2 class="section-title">Building the <span>Next Generation</span><br>of Tech Talent</h2>
+    <p class="section-sub">We are a student-first platform dedicated to bridging the gap between academia and the tech industry.</p>
+  </div>
+
+  <div class="about-grid">
+    <!-- Left: Visual / Stats -->
+    <div class="about-visual">
+      <div class="about-stat-grid">
+        <div class="about-stat"><div class="num">50<sup>+</sup></div><div class="lbl">Students Placed</div></div>
+        <div class="about-stat"><div class="num">12<sup>+</sup></div><div class="lbl">Expert Mentors</div></div>
+        <div class="about-stat"><div class="num">8<sup>+</sup></div><div class="lbl">Projects Done</div></div>
+        <div class="about-stat"><div class="num">96<sup>%</sup></div><div class="lbl">Satisfaction</div></div>
+      </div>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:24px;text-align:center;line-height:1.7;">
+        T2HUBS started from a simple idea: every CSE student deserves clear direction early in their journey.
+      </p>
+    </div>
+
+    <!-- Right: Text -->
+    <div class="about-text">
+      <div>
+        <h3 style="color:var(--white);font-size:1.3rem;margin-bottom:12px;">🎯 Our Mission</h3>
+        <p>To provide accessible, high-quality IT mentorship to Diploma and B.Tech CSE students — making them confident, industry-ready professionals in the technology landscape.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--white);font-size:1.3rem;margin-bottom:12px;">🔭 Our Vision</h3>
+        <p>To be the most trusted learning platform for foundational tech education, recognized for producing career-ready graduates who excel in the tech ecosystem.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--white);font-size:1.2rem;margin-bottom:16px;">💎 Our Core Values</h3>
+        <div class="values-list">
+          <div class="value-item"><div class="value-dot"></div><span>Student-Centric — Every decision puts the student first</span></div>
+          <div class="value-item"><div class="value-dot"></div><span>Quality Over Quantity — Fewer students, better outcomes</span></div>
+          <div class="value-item"><div class="value-dot"></div><span>Practical Learning — Real projects, real skills</span></div>
+          <div class="value-item"><div class="value-dot"></div><span>Industry Relevance — Always aligned with market needs</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TEAM ══════════ -->
+<section style="padding-top:0;">
+  <div class="section-header centered">
+    <div class="section-tag">Meet Our Team</div>
+    <h2 class="section-title">The People <span>Behind T2HUBS</span></h2>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="avatar">
+        <img src="logo/Aditya.png.png" alt="logo">
+      </div>
+      <h3>Er. Aditya Kumar</h3>
+      <div class="role">Founder &amp; CEO</div>
+      <p class="desc">Founder & CEO of T2Hubs with a focus on Web Development
+and practical programming education. Skilled in Python and modern
+web technologies, dedicated to building industry-ready developers
+through training, internships and real-world projects.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">
+        <img src="logo/Aditi.png.png" alt="logo">
+      </div>
+      <h3>Er. Aditi Kumari</h3>
+      <div class="role">Python Programing Instructor & Trainer</div>
+      <p class="desc">Python Programming Instructor at T2Hubs with a strong foundation in Python
+and problem-solving. Focused on teaching logical thinking and
+guiding students through practical coding and real-world applications.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">
+        <img src="logo/Mithlesh.png.png" alt="logo">
+      </div>
+      <h3>Er. Mithlesh Kumar</h3>
+      <div class="role">JAVA & Web Development Instructor at T2Hubs & TrainerS</div>
+      <p class="desc">Full Stack Programming Instructor with a strong foundation in
+Java and Web Development (HTML, CSS). Currently pursuing B.Tech in CSE,
+focused on delivering practical coding skills and guiding students
+through real-world development concepts.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">
+        <img src="logo/Anish.png.png" alt="logo">
+      </div>
+      <h3>Er Anish Kumar</h3>
+      <div class="role">Data Analytics Instructor & TrainersS</div>
+      <p class="desc">Data Analytics Instructor at T2Hubs, specializing in data analysis, Excel, and visualization tools. Passionate about teaching real-world data skills and helping students become industry-ready professionals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<div class="cta-banner">
+  <h2>Become Part of Our Story</h2>
+  <p>Join the T2HUBS community and write your own success chapter.</p>
+  <a href="contact.html" class="btn-white">Contact Us Today</a>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-icon">
+        <img src="logo/t2hubslogo.png.jpeg" alt="logo">
+      </div></a>
+      <p>Bridging the gap between classroom learning and real-world tech careers for CSE students across India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="programs.html">Career Guidance</a></li>
+        <li><a href="programs.html">Foundational Training</a></li>
+        <li><a href="programs.html">Virtual Internship</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:@gmail.com">t2hubs827@gmail.com</a></li>
+        <li><a href="tel:+917091290638">+91 70912 90638</a></li>
+        <li><a href="contact.html">Muzaffarpur, Bihar, India</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 T2HUBS. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
